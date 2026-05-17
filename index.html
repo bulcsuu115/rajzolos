@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Negró</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="main-menu" class="screen active">
+        <div class="menu-bg-shapes"></div>
+        <div class="menu-content">
+            <div class="logo">
+                <div class="logo-img-wrapper">
+                    <img src="negro_logo.jpg" class="menu-candy-img" alt="Győri Negró">
+                </div>
+                <h1>Negró</h1>
+                <p class="tagline">Szerelmes vagyok beléd:3</p>
+            </div>
+            <button id="btn-play" class="btn btn-primary" onclick="game.showLevelSelect()">
+                <span>Játék</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="8,5 19,12 8,19" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="level-select" class="screen">
+        <div class="screen-header">
+            <button class="btn btn-back" onclick="game.showMainMenu()">← Vissza</button>
+            <h2>Válassz pályát!</h2>
+        </div>
+        <div id="level-grid" class="level-grid">
+        </div>
+    </div>
+
+    <div id="game-view" class="screen">
+        <div id="hud">
+            <button id="btn-pause" class="hud-btn" onclick="game.showPauseMenu()">⏸</button>
+            <div id="level-info">
+                <span id="hud-level-name">Pálya 1</span>
+                <span id="hud-objective" class="hud-objective"></span>
+            </div>
+            <div id="ink-bar-container">
+                <div id="ink-bar">
+                    <div id="ink-fill"></div>
+                </div>
+                <span id="ink-label">🖊️ Tinta</span>
+            </div>
+            <div id="timer-display">⏱ <span id="timer-value">0.0s</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="action-buttons">
+            <button class="action-btn" id="btn-undo" onclick="game.undoLastDraw()" title="Visszavonás">↩️</button>
+            <button class="action-btn" id="btn-restart" onclick="game.restartLevel()" title="Újraindítás">🔄</button>
+        </div>
+    </div>
+
+    <div id="pause-menu" class="overlay">
+        <div class="overlay-card">
+            <h2>Szünet</h2>
+            <button class="btn btn-primary" onclick="game.resumeGame()">Folytatás</button>
+            <button class="btn btn-secondary" onclick="game.restartLevel()">Újraindítás</button>
+            <button class="btn btn-secondary" onclick="game.showLevelSelect()">Pályaválasztó</button>
+            <button class="btn btn-secondary" onclick="game.showMainMenu()">Főmenü</button>
+        </div>
+    </div>
+
+    <div id="level-complete" class="overlay">
+        <div class="overlay-card celebration">
+            <h2>🎉 Pálya teljesítve!</h2>
+            <div id="stars-display" class="stars-display">
+                <span class="star" id="star-1">★</span>
+                <span class="star" id="star-2">★</span>
+                <span class="star" id="star-3">★</span>
+            </div>
+            <div id="stats-display" class="stats-display">
+                <div class="stat"><span class="stat-label">Idő</span><span id="stat-time" class="stat-value">0.0s</span>
+                </div>
+                <div class="stat"><span class="stat-label">Tinta</span><span id="stat-ink"
+                        class="stat-value">100%</span></div>
+            </div>
+            <div class="complete-buttons">
+                <button class="btn btn-secondary" onclick="game.restartLevel()">Újra</button>
+                <button class="btn btn-primary" id="btn-next-level" onclick="game.nextLevel()">Következő →</button>
+                <button class="btn btn-secondary" onclick="game.showLevelSelect()">Pályák</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+    <script src="levels.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
